@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nomadic Atlas Airlines - Book Your Flight</title>
+    <style>
+        :root {
+            --color-primary: #011D57;
+            --color-primary-hover: #001a47;
+            --color-primary-active: #00142f;
+            --color-accent-gold: #00A1DB;
+            --color-accent-teal: #004D65;
+            --color-success: #00c853;
+            --color-error: #d32f2f;
+            --color-warning: #f57c00;
+            --color-bg: #f5f5f5;
+            --color-surface: #ffffff;
+            --color-text: #212121;
+            --color-text-secondary: #757575;
+            --color-border: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-active) 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo-icon {
+            font-size: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-active) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        /* Search Form */
+        .search-section {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            margin: -50px 0 40px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--color-text);
+        }
+
+        .trip-type {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .trip-type label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .trip-type input[type="radio"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="number"],
+        select {
+            padding: 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
+        }
+
+        .btn {
+            padding: 12px 32px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
+        }
+
+        .btn-primary:active {
+            background-color: var(--color-primary-active);
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .search-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Results Section */
+        .results-section {
+            margin-top: 40px;
+        }
+
+        .results-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--color-text);
+        }
+
+        .flight-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border-left: 4px solid var(--color-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .flight-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .flight-info {
+            flex: 1;
+        }
+
+        .flight-route {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 10px;
+        }
+
+        .airport-code {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-primary);
+            min-width: 80px;
+        }
+
+        .flight-time {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .flight-duration {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .flight-arrow {
+            font-size: 20px;
+            color: var(--color-text-secondary);
+        }
+
+        .flight-details {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .price-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-accent);
+        }
+
+        .price-per {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        .btn-book {
+            padding: 10px 24px;
+            background-color: var(--color-success);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-book:hover {
+            background-color: #00b84d;
+            transform: translateY(-2px);
+        }
+
+        /* Message */
+        .message {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            color: var(--color-text-secondary);
+        }
+
+        .message-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-text);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .footer-section a {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-bottom: 10px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--color-text);
+        }
+
+        .modal-body {
+            margin-bottom: 25px;
+        }
+
+        .modal-body p {
+            color: var(--color-text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .modal-body strong {
+            color: var(--color-text);
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .btn-secondary {
+            padding: 10px 20px;
+            background-color: var(--color-border);
+            color: var(--color-text);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d0d0d0;
+        }
+
+        .success-message {
+            background-color: #e8f5e9;
+            border-left: 4px solid var(--color-success);
+            padding: 15px;
+            border-radius: 6px;
+            color: #2e7d32;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* Page Navigation */
+        .page-section {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 40px 0 20px 0;
+            color: var(--color-primary);
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: var(--color-text-secondary);
+            margin-bottom: 30px;
+        }
+
+        /* Hubs Section */
+        .hubs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .hub-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid var(--color-border);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .hub-card:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 16px rgba(139, 111, 71, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .hub-code {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .hub-city {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 8px;
+        }
+
+        .hub-region {
+            font-size: 13px;
+            color: var(--color-accent-gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Manage Booking Section */
+        .manage-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .manage-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .manage-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--color-text);
+        }
+
+        .manage-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .manage-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Status Section */
+        .status-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .status-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .status-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--color-text);
+        }
+
+        .status-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .status-info-item {
+            border-left: 4px solid var(--color-accent-gold);
+            padding-left: 15px;
+            margin-bottom: 15px;
+        }
+
+        .status-info-item strong {
+            display: block;
+            color: var(--color-primary);
+            margin-bottom: 5px;
+        }
+
+        /* Brand Content */
+        .brand-content {
+            margin-top: 30px;
+        }
+
+        .brand-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--color-accent-gold);
+        }
+
+        .brand-section h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+
+        .brand-section p {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .values-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .values-list li {
+            padding: 12px 0;
+            color: var(--color-text-secondary);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .values-list li:last-child {
+            border-bottom: none;
+        }
+
+        .values-list strong {
+            color: var(--color-primary);
+        }
+
+        .brand-colors {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+            border-left: 4px solid var(--color-accent-gold);
+        }
+
+        .brand-colors h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+        }
+
+        .color-swatches {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .color-swatch {
+            text-align: center;
+        }
+
+        .swatch {
+            width: 100%;
+            height: 120px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 2px solid var(--color-border);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .color-swatch p {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin: 0;
+        }
+
+        /* Map Section */
+            width: 100%;
+            height: 500px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .map-info {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--color-accent-gold);
+        }
+
+        /* Flight Timetable Section */
+        .timetable-search {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .timetable-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 15px;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .flight-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+        }
+
+        .flight-table thead {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-active) 100%);
+            color: white;
+        }
+
+        .flight-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .flight-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .flight-table tbody tr:hover {
+            background-color: rgba(0, 161, 219, 0.05);
+        }
+
+        .flight-table .price {
+            color: var(--color-accent-gold);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .flight-table .duration {
+            color: var(--color-text-secondary);
+            font-size: 13px;
+        }
+
+        .timetable-empty {
+            text-align: center;
+            padding: 40px;
+            color: var(--color-text-secondary);
+        }
+
+        .timetable-empty-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        /* Fleet Grid */
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .fleet-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .fleet-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            transform: translateY(-4px);
+            border-color: var(--color-primary);
+        }
+
+        .aircraft-code {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .aircraft-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .aircraft-description {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .aircraft-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 12px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .aircraft-specs span {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .manage-section,
+            .status-section {
+                grid-template-columns: 1fr;
+            }
+
+            .hubs-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+
+            .timetable-grid {
+                grid-template-columns: 1fr;
+            }
+
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="#home" class="logo" onclick="showPage('home'); return false;" style="font-family: Georgia, serif; font-style: italic;">
+                <span style="font-size: 24px; font-style: italic;">Nomadic Atlas</span>
+            </a>
+            <nav>
+                <a href="#" onclick="showPage('home'); return false;">Book Flight</a>
+                <a href="#" onclick="showPage('hubs'); return false;">Our Hubs</a>
+                <a href="#" onclick="showPage('timetable'); return false;">Flight Timetable</a>
+                <a href="#" onclick="showPage('manage'); return false;">Manage Booking</a>
+                <a href="#" onclick="showPage('status'); return false;">Flight Status</a>
+                <a href="#" onclick="showPage('fleet'); return false;">Our Fleet</a>
+                <a href="#" onclick="showPage('brand'); return false;">About Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Nomadic in Spirits, Atlas in Reach</h1>
+            <p>Explore the world with Nomadic Atlas Airlines</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Home Page -->
+        <div id="page-home" class="page-section">
+            <div class="search-section" id="search">
+                <h2 class="search-title">Search Flights</h2>
+
+                <div class="trip-type">
+                    <label>
+                        <input type="radio" name="tripType" value="roundtrip" checked>
+                        Round Trip
+                    </label>
+                    <label>
+                        <input type="radio" name="tripType" value="oneway">
+                        One Way
+                    </label>
+                </div>
+
+                <div class="search-grid">
+                    <div class="form-group">
+                        <label for="departure">From</label>
+                        <select id="departure">
+                            <option value="">Select departure hub</option>
+                            <option value="FRA">Frankfurt (FRA)</option>
+                            <option value="CLT">Charlotte (CLT)</option>
+                            <option value="HNL">Honolulu (HNL)</option>
+                            <option value="PVG">Shanghai (PVG)</option>
+                            <option value="PEK">Beijing (PEK)</option>
+                            <option value="SIN">Singapore (SIN)</option>
+                            <option value="CTU">Chengdu (CTU)</option>
+                            <option value="SYD">Sydney (SYD)</option>
+                            <option value="LOS">Lagos (LOS)</option>
+                            <option value="DXB">Dubai (DXB)</option>
+                            <option value="LAX">Los Angeles (LAX)</option>
+                            <option value="HND">Tokyo (HND)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="arrival">To</label>
+                        <select id="arrival">
+                            <option value="">Select arrival hub</option>
+                            <option value="FRA">Frankfurt (FRA)</option>
+                            <option value="CLT">Charlotte (CLT)</option>
+                            <option value="HNL">Honolulu (HNL)</option>
+                            <option value="PVG">Shanghai (PVG)</option>
+                            <option value="PEK">Beijing (PEK)</option>
+                            <option value="SIN">Singapore (SIN)</option>
+                            <option value="CTU">Chengdu (CTU)</option>
+                            <option value="SYD">Sydney (SYD)</option>
+                            <option value="LOS">Lagos (LOS)</option>
+                            <option value="DXB">Dubai (DXB)</option>
+                            <option value="LAX">Los Angeles (LAX)</option>
+                            <option value="HND">Tokyo (HND)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="departDate">Depart</label>
+                        <input type="date" id="departDate" value="2025-02-15">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="returnDate">Return</label>
+                        <input type="date" id="returnDate" value="2025-02-22">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passengers">Passengers</label>
+                        <input type="number" id="passengers" min="1" max="9" value="1">
+                    </div>
+
+                    <button class="btn btn-primary" onclick="searchFlights()">Search</button>
+                </div>
+
+                <div class="success-message" id="successMessage">
+                    ✓ Flight booked successfully! Your confirmation email has been sent.
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2 class="results-title">Available Flights</h2>
+                <div id="flightResults"></div>
+            </div>
+
+            <div class="message" id="initialMessage" style="margin-top: 40px; margin-bottom: 40px;">
+                <div class="message-icon">🔍</div>
+                <p>Enter your travel details and click "Search" to find available flights</p>
+            </div>
+        </div>
+
+        <!-- Our Hubs Page -->
+        <div id="page-hubs" class="page-section" style="display: none;">
+            <h2 class="page-title">Our Global Hubs</h2>
+            <p class="page-subtitle">Nomadic Atlas operates from strategic hubs worldwide, connecting you to destinations across the globe.</p>
+            
+            <h3 style="font-size: 22px; color: var(--color-primary); margin: 40px 0 20px 0;">Hub Locations</h3>
+            <div class="hubs-grid">
+                <div class="hub-card">
+                    <div class="hub-code">FRA</div>
+                    <div class="hub-city">Frankfurt, Germany</div>
+                    <div class="hub-region">Europe</div>
+                </div>
+                <div class="hub-card">
+                    <div class="hub-code">CLT</div>
+                    <div class="hub-city">Charlotte, USA</div>
+                    <div class="hub-region">North America</div>
+                </div>
+                <div class="hub-card">
+                    <div class="hub-code">HNL</div>
+                    <div class="hub-city">Honolulu, USA</div>
+                    <div class="hub-region">Pacific</div>
+                </div>
+                <div class="hub-card">
+                    <div class="hub-code">PVG</div>
+                    <div class="hub-city">Shanghai, China</div>
+                    <div class="hub-region">Asia</div>
+                </div>
+                <div class="hub-card">
+                    <div class="hub-code">PEK</div>
+                    <div class="hub-city">Beijing, China</div>
+                    <div class="hub-region">Asia</div>
+                </div>
+                <div class="hub-card">
+                    <div class="hub-code">SIN</div>
+                    <div class="hub-city">Singapore</div>
+                    <div class="hub-region">Southeast Asia</div>
+                </div>
+                <div class="hub-card">
+                    <div class="hub-code">CTU</div>
+                    <div class="hub-city">Chengdu, China</div>
+                    <div class="hub-region">Asia</div>
+                </div>
+                <div class="hub-card">
+                    <div class="hub-code">SYD</div>
+                    <div class="hub-city">Sydney, Australia</div>
+                    <div class="hub-region">Oceania</div>
+                </div>
+                <div class="hub-card">
+                    <div class="hub-code">LOS</div>
+                    <div class="hub-city">Lagos, Nigeria</div>
+                    <div class="hub-region">Africa</div>
+                </div>
+                <div class="hub-card">
+                    <div class="hub-code">DXB</div>
+                    <div class="hub-city">Dubai, UAE</div>
+                    <div class="hub-region">Middle East</div>
+                </div>
+                <div class="hub-card">
+                    <div class="hub-code">LAX</div>
+                    <div class="hub-city">Los Angeles, USA</div>
+                    <div class="hub-region">North America</div>
+                </div>
+                <div class="hub-card">
+                    <div class="hub-code">HND</div>
+                    <div class="hub-city">Tokyo, Japan</div>
+                    <div class="hub-region">Asia</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flight Timetable Page -->
+        <div id="page-timetable" class="page-section" style="display: none;">
+            <h2 class="page-title">Flight Timetable</h2>
+            <p class="page-subtitle">Search and browse all Nomadic Atlas flights by route. Find the perfect departure time for your journey.</p>
+            
+            <div class="timetable-search">
+                <h3 style="font-size: 20px; color: var(--color-text); margin-bottom: 20px;">Search Flights by Route</h3>
+                <div class="timetable-grid">
+                    <div class="form-group">
+                        <label for="departureRoute">Departure Hub</label>
+                        <select id="departureRoute">
+                            <option value="">Select departure hub</option>
+                            <option value="FRA">Frankfurt (FRA)</option>
+                            <option value="CLT">Charlotte (CLT)</option>
+                            <option value="HNL">Honolulu (HNL)</option>
+                            <option value="PVG">Shanghai (PVG)</option>
+                            <option value="PEK">Beijing (PEK)</option>
+                            <option value="SIN">Singapore (SIN)</option>
+                            <option value="CTU">Chengdu (CTU)</option>
+                            <option value="SYD">Sydney (SYD)</option>
+                            <option value="LOS">Lagos (LOS)</option>
+                            <option value="DXB">Dubai (DXB)</option>
+                            <option value="LAX">Los Angeles (LAX)</option>
+                            <option value="HND">Tokyo (HND)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="arrivalRoute">Arrival Hub</label>
+                        <select id="arrivalRoute">
+                            <option value="">Select arrival hub</option>
+                            <option value="FRA">Frankfurt (FRA)</option>
+                            <option value="CLT">Charlotte (CLT)</option>
+                            <option value="HNL">Honolulu (HNL)</option>
+                            <option value="PVG">Shanghai (PVG)</option>
+                            <option value="PEK">Beijing (PEK)</option>
+                            <option value="SIN">Singapore (SIN)</option>
+                            <option value="CTU">Chengdu (CTU)</option>
+                            <option value="SYD">Sydney (SYD)</option>
+                            <option value="LOS">Lagos (LOS)</option>
+                            <option value="DXB">Dubai (DXB)</option>
+                            <option value="LAX">Los Angeles (LAX)</option>
+                            <option value="HND">Tokyo (HND)</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="searchTimetable()">Search</button>
+                </div>
+                
+                <div id="timetableResults"></div>
+            </div>
+        </div>
+
+        <!-- Manage Booking Page -->
+        <div id="page-manage" class="page-section" style="display: none;">
+            <h2 class="page-title">Manage My Booking</h2>
+            <div class="manage-section">
+                <div class="manage-card">
+                    <h3>Find Your Booking</h3>
+                    <div class="manage-form">
+                        <div class="form-group">
+                            <label for="confirmNum">Confirmation Number</label>
+                            <input type="text" id="confirmNum" placeholder="e.g., NA12345" maxlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" placeholder="Your last name">
+                        </div>
+                        <button class="btn btn-primary" onclick="findBooking()">Find Booking</button>
+                    </div>
+                </div>
+                <div id="bookingInfo" class="manage-card" style="display: none;">
+                    <h3>Booking Details</h3>
+                    <div id="bookingDetails"></div>
+                    <div class="manage-actions">
+                        <button class="btn btn-primary" onclick="changeFlight()">Change Flight</button>
+                        <button class="btn btn-secondary" onclick="cancelFlight()">Cancel Flight</button>
+                        <button class="btn btn-secondary" onclick="addBaggage()">Add Baggage</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flight Status Page -->
+        <div id="page-status" class="page-section" style="display: none;">
+            <h2 class="page-title">Flight Status</h2>
+            <div class="status-section">
+                <div class="status-card">
+                    <h3>Check Flight Status</h3>
+                    <div class="status-form">
+                        <div class="form-group">
+                            <label for="flightNum">Flight Number</label>
+                            <input type="text" id="flightNum" placeholder="e.g., NA456" maxlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="statusDate">Date</label>
+                            <input type="date" id="statusDate" value="2025-02-15">
+                        </div>
+                        <button class="btn btn-primary" onclick="checkFlightStatus()">Check Status</button>
+                    </div>
+                </div>
+                <div id="statusInfo" class="status-card" style="display: none;">
+                    <h3>Flight Information</h3>
+                    <div id="statusDetails"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fleet Page -->
+        <div id="page-fleet" class="page-section" style="display: none;">
+            <h2 class="page-title">Our Fleet</h2>
+            <p class="page-subtitle">Nomadic Atlas operates a modern, diverse fleet of aircraft designed for comfort, efficiency, and reliability across all routes.</p>
+            
+            <div style="margin-top: 40px;">
+                <h3 style="font-size: 22px; color: var(--color-primary); margin-bottom: 25px;">Airbus Aircraft</h3>
+                <div class="fleet-grid">
+                    <div class="fleet-card">
+                        <div class="aircraft-code">A20N</div>
+                        <div class="aircraft-name">Airbus A320neo</div>
+                        <div class="aircraft-description">Short-to-medium range workhorse. Seats up to 194 passengers with exceptional fuel efficiency and advanced avionics for regional and continental routes.</div>
+                        <div class="aircraft-specs">
+                            <span>Range: 6,300 km</span>
+                            <span>Capacity: 194 pax</span>
+                        </div>
+                    </div>
+                    
+                    <div class="fleet-card">
+                        <div class="aircraft-code">A21N</div>
+                        <div class="aircraft-name">Airbus A321neo</div>
+                        <div class="aircraft-description">Stretched A320 variant perfect for high-density short-haul and medium-range routes. Seats up to 236 passengers with impressive range and comfort.</div>
+                        <div class="aircraft-specs">
+                            <span>Range: 7,400 km</span>
+                            <span>Capacity: 236 pax</span>
+                        </div>
+                    </div>
+                    
+                    <div class="fleet-card">
+                        <div class="aircraft-code">A339</div>
+                        <div class="aircraft-name">Airbus A330-900</div>
+                        <div class="aircraft-description">Wide-body twin-engine aircraft for long-haul routes. Offers premium cabin configurations with up to 298 seats and exceptional range for intercontinental travel.</div>
+                        <div class="aircraft-specs">
+                            <span>Range: 14,600 km</span>
+                            <span>Capacity: 298 pax</span>
+                        </div>
+                    </div>
+                    
+                    <div class="fleet-card">
+                        <div class="aircraft-code">A359</div>
+                        <div class="aircraft-name">Airbus A350-900</div>
+                        <div class="aircraft-description">Ultra-modern wide-body with cutting-edge avionics and composites. Seats up to 325 passengers in a premium environment for intercontinental long-haul flights.</div>
+                        <div class="aircraft-specs">
+                            <span>Range: 15,000 km</span>
+                            <span>Capacity: 325 pax</span>
+                        </div>
+                    </div>
+                    
+                    <div class="fleet-card">
+                        <div class="aircraft-code">A388</div>
+                        <div class="aircraft-name">Airbus A380-800</div>
+                        <div class="aircraft-description">The world's largest passenger airliner. Flagship aircraft with up to 555 seats across two full decks for ultra-high-capacity routes and premium experiences.</div>
+                        <div class="aircraft-specs">
+                            <span>Range: 15,000 km</span>
+                            <span>Capacity: 555 pax</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 50px;">
+                <h3 style="font-size: 22px; color: var(--color-primary); margin-bottom: 25px;">Boeing Aircraft</h3>
+                <div class="fleet-grid">
+                    <div class="fleet-card">
+                        <div class="aircraft-code">B38M</div>
+                        <div class="aircraft-name">Boeing 737 MAX 8</div>
+                        <div class="aircraft-description">Modern narrow-body jet with advanced engines and avionics. Seats up to 210 passengers with improved fuel efficiency for regional and short-haul routes.</div>
+                        <div class="aircraft-specs">
+                            <span>Range: 6,570 km</span>
+                            <span>Capacity: 210 pax</span>
+                        </div>
+                    </div>
+                    
+                    <div class="fleet-card">
+                        <div class="aircraft-code">B3XM</div>
+                        <div class="aircraft-name">Boeing 737 MAX 10</div>
+                        <div class="aircraft-description">Largest member of the MAX family. Extended fuselage accommodates up to 230 passengers for higher-capacity short and medium-range operations.</div>
+                        <div class="aircraft-specs">
+                            <span>Range: 6,570 km</span>
+                            <span>Capacity: 230 pax</span>
+                        </div>
+                    </div>
+                    
+                    <div class="fleet-card">
+                        <div class="aircraft-code">B77W</div>
+                        <div class="aircraft-name">Boeing 777-300ER</div>
+                        <div class="aircraft-description">Extended-range wide-body twin-engine jet. Seats up to 396 passengers with exceptional range and cargo capacity for demanding long-haul routes worldwide.</div>
+                        <div class="aircraft-specs">
+                            <span>Range: 14,685 km</span>
+                            <span>Capacity: 396 pax</span>
+                        </div>
+                    </div>
+                    
+                    <div class="fleet-card">
+                        <div class="aircraft-code">B779</div>
+                        <div class="aircraft-name">Boeing 777-9</div>
+                        <div class="aircraft-description">Newest variant with advanced aerodynamics and folding wingtips. Carries up to 414 passengers across four-cabin layouts for premium long-haul travel.</div>
+                        <div class="aircraft-specs">
+                            <span>Range: 14,685 km</span>
+                            <span>Capacity: 414 pax</span>
+                        </div>
+                    </div>
+                    
+                    <div class="fleet-card">
+                        <div class="aircraft-code">B788</div>
+                        <div class="aircraft-name">Boeing 787-8 Dreamliner</div>
+                        <div class="aircraft-description">Lightweight wide-body featuring composite airframe and advanced engines. Seats up to 287 passengers with exceptional fuel economy and range for intercontinental routes.</div>
+                        <div class="aircraft-specs">
+                            <span>Range: 14,680 km</span>
+                            <span>Capacity: 287 pax</span>
+                        </div>
+                    </div>
+                    
+                    <div class="fleet-card">
+                        <div class="aircraft-code">B789</div>
+                        <div class="aircraft-name">Boeing 787-9 Dreamliner</div>
+                        <div class="aircraft-description">Stretched Dreamliner variant with enhanced payload and range. Accommodates up to 330 passengers with superior comfort and efficiency for long-haul operations.</div>
+                        <div class="aircraft-specs">
+                            <span>Range: 14,010 km</span>
+                            <span>Capacity: 330 pax</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 50px; margin-bottom: 40px;">
+                <h3 style="font-size: 22px; color: var(--color-primary); margin-bottom: 25px;">COMAC Aircraft</h3>
+                <div class="fleet-grid">
+                    <div class="fleet-card">
+                        <div class="aircraft-code">C919</div>
+                        <div class="aircraft-name">COMAC C919-100ER</div>
+                        <div class="aircraft-description">Advanced Chinese commercial jetliner with state-of-the-art avionics. Seats up to 193 passengers and represents Nomadic Atlas commitment to diverse aircraft partnerships.</div>
+                        <div class="aircraft-specs">
+                            <span>Range: 5,500 km</span>
+                            <span>Capacity: 193 pax</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Branding Page -->
+        <div id="page-brand" class="page-section" style="display: none;">
+            <h2 class="page-title">About Nomadic Atlas Airlines</h2>
+            <div class="brand-content">
+                <div class="brand-section">
+                    <h3>Our Story</h3>
+                    <p>Nomadic Atlas Airlines was founded on the principles of exploration and accessibility. We believe that travel should connect people across continents, cultures, and communities. Our name reflects our mission: nomadic in spirit, we embrace the journey itself, while our atlas of global hubs ensures we can reach every corner of the world.</p>
+                </div>
+                <div class="brand-section">
+                    <h3>Our Mission</h3>
+                    <p><strong>"Nomadic in Spirits, Atlas in Reach"</strong> - This is our promise to you. We are committed to providing reliable, affordable air travel that connects nomadic souls with their destinations. With 12 strategic hubs spanning six continents, we offer unparalleled global connectivity.</p>
+                </div>
+                <div class="brand-section">
+                    <h3>Core Values</h3>
+                    <ul class="values-list">
+                        <li><strong>Connectivity:</strong> Bridging distances and cultures through aviation</li>
+                        <li><strong>Reliability:</strong> Consistent, on-time service you can count on</li>
+                        <li><strong>Sustainability:</strong> Committed to reducing our environmental footprint</li>
+                        <li><strong>Customer-Centric:</strong> Your journey is our priority</li>
+                        <li><strong>Global Perspective:</strong> Embracing diversity across all we do</li>
+                    </ul>
+                </div>
+                <div class="brand-section">
+                    <h3>Our Brand</h3>
+                    <p>Our color palette reflects our global nature: earthy tones representing our nomadic roots, gold accents symbolizing the value we bring, and teal representing the boundless skies we navigate. Every design element speaks to our commitment to connecting the world responsibly and beautifully.</p>
+                </div>
+                <div class="brand-colors">
+                    <h3>Brand Colors</h3>
+                    <div class="color-swatches">
+                        <div class="color-swatch">
+                            <div class="swatch" style="background-color: #8b6f47;"></div>
+                            <p>Primary Brown<br>#8b6f47</p>
+                        </div>
+                        <div class="color-swatch">
+                            <div class="swatch" style="background-color: #d4af37;"></div>
+                            <p>Gold Accent<br>#d4af37</p>
+                        </div>
+                        <div class="color-swatch">
+                            <div class="swatch" style="background-color: #2a7f7e;"></div>
+                            <p>Teal Accent<br>#2a7f7e</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>About Nomadic Atlas</h3>
+                    <a href="#">Our Story</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                    <a href="#">Sustainability</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <a href="#">Contact Us</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Baggage Info</a>
+                    <a href="#">Refund Policy</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Travel Info</h3>
+                    <a href="#">Destinations</a>
+                    <a href="#">Routes</a>
+                    <a href="#">Fleet</a>
+                    <a href="#">Safety</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookies</a>
+                    <a href="#">Accessibility</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Nomadic Atlas Airlines (OC). All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Confirm Your Booking</div>
+            <div class="modal-body">
+                <p id="bookingDetails"></p>
+                <strong>Passenger Information:</strong>
+                <p>Name: <input type="text" id="passengerName" placeholder="Your full name" style="width: 100%; padding: 8px; border: 1px solid var(--color-border); border-radius: 4px; margin-bottom: 10px;"></p>
+                <p>Email: <input type="email" id="passengerEmail" placeholder="your.email@example.com" style="width: 100%; padding: 8px; border: 1px solid var(--color-border); border-radius: 4px;"></p>
+                <strong>Price Breakdown:</strong>
+                <p id="priceBreakdown"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeBookingModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="confirmBooking()">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample flight data
+        const flightDatabase = [
+            {
+                id: 1,
+                departure: "New York (JFK)",
+                arrival: "London (LHR)",
+                departTime: "08:00",
+                arrivalTime: "20:15",
+                duration: "7h 15m",
+                price: 450,
+                airline: "SkyWings",
+                stops: 0
+            },
+            {
+                id: 2,
+                departure: "New York (JFK)",
+                arrival: "London (LHR)",
+                departTime: "14:30",
+                arrivalTime: "02:45",
+                duration: "7h 15m",
+                price: 380,
+                airline: "SkyWings",
+                stops: 0
+            },
+            {
+                id: 3,
+                departure: "New York (JFK)",
+                arrival: "London (LHR)",
+                departTime: "22:00",
+                arrivalTime: "10:30",
+                duration: "7h 30m",
+                price: 320,
+                airline: "SkyWings",
+                stops: 0
+            },
+            {
+                id: 4,
+                departure: "New York (JFK)",
+                arrival: "London (LHR)",
+                departTime: "11:15",
+                arrivalTime: "23:00",
+                duration: "8h 45m",
+                price: 280,
+                airline: "SkyWings Express",
+                stops: 1
+            }
+        ];
+
+        let selectedFlight = null;
+
+        // Function to find connecting flights for ultra-long routes
+        function findConnectingFlights(origin, destination) {
+            const longRoutes = {
+                "SYD-FRA": [{segments: [{departure: "06:00", connectHub: "SIN", flight_number: "OC325", aircraft: "Airbus A330-900"}, {connectHub: "SIN", arrival: "12:45", flight_number: "OC301", aircraft: "Airbus A330-900"}], layoverTime: "4h 30m", totalDuration: "22h 45m"}, {segments: [{departure: "06:00", connectHub: "DXB", flight_number: "OC823", aircraft: "Airbus A350-900"}, {connectHub: "DXB", arrival: "11:34", flight_number: "OC1001", aircraft: "Airbus A330-900"}], layoverTime: "3h 15m", totalDuration: "21h 0m"}],
+                "SYD-CLT": [{segments: [{departure: "06:00", connectHub: "HNL", flight_number: "OC805", aircraft: "Airbus A330-900"}, {connectHub: "HNL", arrival: "03:20+1", flight_number: "OC2003", aircraft: "Airbus A330-900"}], layoverTime: "4h 0m", totalDuration: "13h 41m"}, {segments: [{departure: "06:00", connectHub: "LAX", flight_number: "OC825", aircraft: "Airbus A350-900"}, {connectHub: "LAX", arrival: "13:58", flight_number: "OC503", aircraft: "Airbus A330-900"}], layoverTime: "3h 45m", totalDuration: "21h 38m"}],
+                "SYD-LAX": [{segments: [{departure: "06:00", connectHub: "HNL", flight_number: "OC805", aircraft: "Airbus A330-900"}, {connectHub: "HNL", arrival: "14:07", flight_number: "OC507", aircraft: "Airbus A330-900"}], layoverTime: "3h 30m", totalDuration: "15h 37m"}],
+                "FRA-SYD": [{segments: [{departure: "06:00", connectHub: "SIN", flight_number: "OC13", aircraft: "Airbus A330-900"}, {connectHub: "SIN", arrival: "14:00", flight_number: "OC325", aircraft: "Airbus A330-900"}], layoverTime: "5h 0m", totalDuration: "22h 7m"}, {segments: [{departure: "06:00", connectHub: "DXB", flight_number: "OC21", aircraft: "Airbus A330-900"}, {connectHub: "DXB", arrival: "16:48", flight_number: "OC1018", aircraft: "Airbus A330-900"}], layoverTime: "4h 0m", totalDuration: "22h 0m"}],
+                "CLT-SYD": [{segments: [{departure: "06:00", connectHub: "HNL", flight_number: "OC605", aircraft: "Airbus A330-900"}, {connectHub: "HNL", arrival: "02:01+1", flight_number: "OC2013", aircraft: "Airbus A330-900"}], layoverTime: "4h 30m", totalDuration: "14h 31m"}],
+                "LAX-SYD": [{segments: [{departure: "06:00", connectHub: "HNL", flight_number: "OC2022", aircraft: "Airbus A330-900"}, {connectHub: "HNL", arrival: "02:01+1", flight_number: "OC2013", aircraft: "Airbus A330-900"}], layoverTime: "5h 0m", totalDuration: "14h 8m"}]
+            };
+            
+            const key = origin + '-' + destination;
+            return longRoutes[key] || [];
+        }
+
+        function searchFlights() {
+            const departure = document.getElementById('departure').value;
+            const arrival = document.getElementById('arrival').value;
+            const passengers = document.getElementById('passengers').value;
+
+            if (!departure || !arrival) {
+                alert('Please select both departure and arrival hubs');
+                return;
+            }
+
+            if (departure === arrival) {
+                alert('Departure and arrival hubs must be different');
+                return;
+            }
+
+            const routeKey = departure + '-' + arrival;
+            let flights = flightTimetable[routeKey];
+            
+            // If no direct flight exists, check for connecting flights
+            if (!flights || flights.length === 0) {
+                flights = findConnectingFlights(departure, arrival);
+            }
+            const resultsSection = document.getElementById('resultsSection');
+            const initialMessage = document.getElementById('initialMessage');
+            const flightResults = document.getElementById('flightResults');
+
+            // Airport names mapping
+            const airportNames = {
+                "FRA": "Frankfurt am Main",
+                "CLT": "Charlotte Douglas Int'l",
+                "HNL": "Honolulu Int'l",
+                "PVG": "Shanghai Pudong Int'l",
+                "PEK": "Beijing Capital Int'l",
+                "SIN": "Singapore Changi Int'l",
+                "CTU": "Chengdu Shuangliu Int'l",
+                "SYD": "Sydney Kingsford Smith",
+                "LOS": "Lagos Murtala Muhammed",
+                "DXB": "Dubai Int'l",
+                "LAX": "Los Angeles Int'l",
+                "HND": "Tokyo Haneda Int'l"
+            };
+
+            if (!flights || flights.length === 0) {
+                flightResults.innerHTML = '<div class="message"><div class="message-icon">✈️</div><p>No flights found on this route. Try a different route combination.</p></div>';
+            } else {
+                flightResults.innerHTML = flights.map((flight, index) => {
+                    const totalPrice = 450 + Math.random() * 400;
+                    const isConnecting = flight.segments && flight.segments.length > 1;
+                    
+                    if (isConnecting) {
+                        // Connecting flight display
+                        const seg1 = flight.segments[0];
+                        const seg2 = flight.segments[1];
+                        return `
+                            <div class="flight-card">
+                                <div class="flight-info">
+                                    <div class="flight-route" style="gap: 12px;">
+                                        <div style="text-align: left; min-width: 80px;">
+                                            <div class="airport-code" style="text-align: left; font-size: 20px;">${departure}</div>
+                                            <div style="font-size: 11px; color: var(--color-text-secondary); font-weight: 500; margin-top: 2px; line-height: 1.3;">${airportNames[departure]}</div>
+                                        </div>
+                                        <div class="flight-time" style="flex: 0; margin: 0;">
+                                            <span style="font-size: 16px; font-weight: 700; color: var(--color-primary);">${seg1.departure}</span>
+                                            <span style="font-size: 24px; color: var(--color-text-secondary);">→</span>
+                                            <span style="font-size: 14px; font-weight: 600; color: var(--color-text-secondary);">${seg1.connectHub}</span>
+                                        </div>
+                                        <div style="text-align: center; font-size: 12px; color: var(--color-accent-gold); font-weight: 600; padding: 0 8px;">STOP</div>
+                                        <div class="flight-time" style="flex: 0; margin: 0;">
+                                            <span style="font-size: 14px; font-weight: 600; color: var(--color-text-secondary);">${seg2.connectHub}</span>
+                                            <span style="font-size: 24px; color: var(--color-text-secondary);">→</span>
+                                            <span style="font-size: 16px; font-weight: 700; color: var(--color-primary);">${seg2.arrival}</span>
+                                        </div>
+                                        <div style="text-align: left; min-width: 80px;">
+                                            <div class="airport-code" style="text-align: left; font-size: 20px;">${arrival}</div>
+                                            <div style="font-size: 11px; color: var(--color-text-secondary); font-weight: 500; margin-top: 2px; line-height: 1.3;">${airportNames[arrival]}</div>
+                                        </div>
+                                    </div>
+                                    <div class="flight-details" style="margin-top: 12px;">
+                                        <span style="font-size: 14px; font-weight: 700; color: var(--color-primary);">${seg1.flight_number}</span> → 
+                                        <span style="font-size: 14px; font-weight: 700; color: var(--color-primary);">${seg2.flight_number}</span> • 
+                                        <span style="color: var(--color-text-secondary);">Total: ${flight.totalDuration} (${flight.layoverTime} layover)</span>
+                                    </div>
+                                </div>
+                                <div class="price-section">
+                                    <div class="price">$${Math.round(totalPrice * 1.15)}</div>
+                                    <div class="price-per">per person</div>
+                                    <button class="btn-book" onclick="openBookingModal(${index}, '${departure}', '${arrival}', ${Math.round(totalPrice * 1.15)}, ${passengers})">Book Now</button>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        // Direct flight display
+                        return `
+                            <div class="flight-card">
+                                <div class="flight-info">
+                                    <div class="flight-route" style="gap: 12px;">
+                                        <div style="text-align: left; min-width: 80px;">
+                                            <div class="airport-code" style="text-align: left; font-size: 20px;">${departure}</div>
+                                            <div style="font-size: 11px; color: var(--color-text-secondary); font-weight: 500; margin-top: 2px; line-height: 1.3;">${airportNames[departure]}</div>
+                                        </div>
+                                        <div class="flight-time" style="flex: 0; margin: 0;">
+                                            <span style="font-size: 18px; font-weight: 700; color: var(--color-primary);">${flight.departure}</span>
+                                            <span style="font-size: 28px; color: var(--color-text-secondary);">→</span>
+                                            <span style="font-size: 18px; font-weight: 700; color: var(--color-primary);">${flight.arrival}</span>
+                                        </div>
+                                        <div style="text-align: left; min-width: 80px;">
+                                            <div class="airport-code" style="text-align: left; font-size: 20px;">${arrival}</div>
+                                            <div style="font-size: 11px; color: var(--color-text-secondary); font-weight: 500; margin-top: 2px; line-height: 1.3;">${airportNames[arrival]}</div>
+                                        </div>
+                                    </div>
+                                    <div class="flight-details" style="margin-top: 12px;">
+                                        <span style="font-size: 16px; font-weight: 700; color: var(--color-primary);">${flight.flight_number}</span> • 
+                                        <span>${flight.aircraft}</span> • 
+                                        <span style="color: var(--color-text-secondary);">${flight.duration}</span>
+                                    </div>
+                                </div>
+                                <div class="price-section">
+                                    <div class="price">$${Math.round(totalPrice)}</div>
+                                    <div class="price-per">per person</div>
+                                    <button class="btn-book" onclick="openBookingModal(${index}, '${departure}', '${arrival}', ${Math.round(totalPrice)}, ${passengers})">Book Now</button>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }).join('');
+            }
+
+            resultsSection.style.display = 'block';
+            initialMessage.style.display = 'none';
+
+            // Scroll to results
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openBookingModal(flightId, departure, arrival, price, passengers) {
+            selectedFlight = { flightId, departure, arrival, price, passengers };
+
+            const totalPrice = price * passengers;
+            const baseFare = totalPrice * 0.7;
+            const taxes = totalPrice * 0.2;
+            const fees = totalPrice * 0.1;
+
+            document.getElementById('bookingDetails').innerHTML = `
+                <strong>Flight Details:</strong><br>
+                ${departure} → ${arrival}<br>
+                Passengers: ${passengers}
+            `;
+
+            document.getElementById('priceBreakdown').innerHTML = `
+                Base Fare: $${baseFare.toFixed(2)}<br>
+                Taxes: $${taxes.toFixed(2)}<br>
+                Fees: $${fees.toFixed(2)}<br>
+                <strong style="font-size: 16px; margin-top: 10px;">Total: $${totalPrice.toFixed(2)}</strong>
+            `;
+
+            document.getElementById('bookingModal').classList.add('show');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('show');
+            document.getElementById('passengerName').value = '';
+            document.getElementById('passengerEmail').value = '';
+        }
+
+        function confirmBooking() {
+            const name = document.getElementById('passengerName').value.trim();
+            const email = document.getElementById('passengerEmail').value.trim();
+
+            if (!name || !email) {
+                alert('Please enter your name and email');
+                return;
+            }
+
+            if (!email.includes('@')) {
+                alert('Please enter a valid email address');
+                return;
+            }
+
+            closeBookingModal();
+
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+
+            // Reset form
+            document.getElementById('departure').value = 'New York (JFK)';
+            document.getElementById('arrival').value = 'London (LHR)';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target === modal) {
+                closeBookingModal();
+            }
+        }
+
+        // Allow Enter key to search
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter' && event.target.tagName !== 'TEXTAREA') {
+                searchFlights();
+            }
+        });
+
+        // Comprehensive flight timetable with all route combinations and widebody aircraft
+        const flightTimetable = {
+            // FRA departures (Europe Hub) - OC1-100
+            "FRA-CLT": [{departure: "06:00", arrival: "12:06", duration: "8h 6m", flight_number: "OC1", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "16:06", duration: "8h 6m", flight_number: "OC2", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "20:06", duration: "8h 6m", flight_number: "OC3", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "00:06+1", duration: "8h 6m", flight_number: "OC4", aircraft: "Boeing 777-9"}],
+            "PVG-CTU": [{departure: "06:00", arrival: "07:40", duration: "1h 33m", flight_number: "OC2800", aircraft: "COMAC C919"}, {departure: "10:00", arrival: "11:40", duration: "1h 33m", flight_number: "OC2801", aircraft: "COMAC C919"}, {departure: "14:00", arrival: "15:40", duration: "1h 33m", flight_number: "OC2802", aircraft: "COMAC C919"}, {departure: "18:00", arrival: "19:40", duration: "1h 33m", flight_number: "OC2803", aircraft: "COMAC C919"}, {departure: "22:00", arrival: "23:40", duration: "1h 33m", flight_number: "OC2804", aircraft: "COMAC C919"}],
+            "PEK-CTU": [{departure: "06:00", arrival: "07:40", duration: "1h 33m", flight_number: "OC2805", aircraft: "COMAC C919"}, {departure: "10:00", arrival: "11:40", duration: "1h 33m", flight_number: "OC2806", aircraft: "COMAC C919"}, {departure: "14:00", arrival: "15:40", duration: "1h 33m", flight_number: "OC2807", aircraft: "COMAC C919"}, {departure: "18:00", arrival: "19:40", duration: "1h 33m", flight_number: "OC2808", aircraft: "COMAC C919"}, {departure: "22:00", arrival: "23:40", duration: "1h 33m", flight_number: "OC2809", aircraft: "COMAC C919"}],
+            "CTU-PVG": [{departure: "06:00", arrival: "07:40", duration: "1h 33m", flight_number: "OC2810", aircraft: "COMAC C919"}, {departure: "10:00", arrival: "11:40", duration: "1h 33m", flight_number: "OC2811", aircraft: "COMAC C919"}, {departure: "14:00", arrival: "15:40", duration: "1h 33m", flight_number: "OC2812", aircraft: "COMAC C919"}, {departure: "18:00", arrival: "19:40", duration: "1h 33m", flight_number: "OC2813", aircraft: "COMAC C919"}, {departure: "22:00", arrival: "23:40", duration: "1h 33m", flight_number: "OC2814", aircraft: "COMAC C919"}],
+            "CTU-PEK": [{departure: "06:00", arrival: "07:40", duration: "1h 33m", flight_number: "OC2815", aircraft: "COMAC C919"}, {departure: "10:00", arrival: "11:40", duration: "1h 33m", flight_number: "OC2816", aircraft: "COMAC C919"}, {departure: "14:00", arrival: "15:40", duration: "1h 33m", flight_number: "OC2817", aircraft: "COMAC C919"}, {departure: "18:00", arrival: "19:40", duration: "1h 33m", flight_number: "OC2818", aircraft: "COMAC C919"}, {departure: "22:00", arrival: "23:40", duration: "1h 33m", flight_number: "OC2819", aircraft: "COMAC C919"}],
+            "FRA-HNL": [{departure: "06:00", arrival: "16:00", duration: "9h 14m", flight_number: "OC5", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "04:00+1", duration: "9h 14m", flight_number: "OC6", aircraft: "Airbus A350-900"}],
+            "FRA-PVG": [{departure: "06:00", arrival: "02:51+1", duration: "9h 51m", flight_number: "OC7", aircraft: "Airbus A330-900"}, {departure: "14:00", arrival: "10:51+1", duration: "9h 51m", flight_number: "OC8", aircraft: "Airbus A350-900"}, {departure: "22:00", arrival: "18:51+1", duration: "9h 51m", flight_number: "OC9", aircraft: "Boeing 777-300ER"}],
+            "FRA-PEK": [{departure: "06:00", arrival: "20:08+1", duration: "9h 8m", flight_number: "OC10", aircraft: "Airbus A330-900"}, {departure: "14:00", arrival: "04:08+1", duration: "9h 8m", flight_number: "OC11", aircraft: "Airbus A350-900"}, {departure: "22:00", arrival: "12:08+1", duration: "9h 8m", flight_number: "OC12", aircraft: "Boeing 777-300ER"}],
+            "FRA-SIN": [{departure: "06:00", arrival: "02:07+1", duration: "10h 7m", flight_number: "OC13", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "14:07+1", duration: "10h 7m", flight_number: "OC14", aircraft: "Airbus A350-900"}],
+            "FRA-CTU": [{departure: "06:00", arrival: "22:56+1", duration: "9h 56m", flight_number: "OC15", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "10:56+1", duration: "9h 56m", flight_number: "OC16", aircraft: "Airbus A350-900"}],
+            "FRA-SYD": [{departure: "06:00", arrival: "12:30+2", duration: "16h 30m", flight_number: "OC17", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "00:30+2", duration: "16h 30m", flight_number: "OC18", aircraft: "Airbus A350-900"}],
+            "FRA-LOS": [{departure: "06:00", arrival: "16:30", duration: "10h 30m", flight_number: "OC19", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "04:30+1", duration: "10h 30m", flight_number: "OC20", aircraft: "Airbus A350-900"}],
+            "FRA-DXB": [{departure: "07:00", arrival: "15:34", duration: "5h 34m", flight_number: "OC21", aircraft: "Airbus A330-900"}, {departure: "14:00", arrival: "22:34", duration: "5h 34m", flight_number: "OC22", aircraft: "Airbus A350-900"}, {departure: "21:00", arrival: "05:34+1", duration: "5h 34m", flight_number: "OC23", aircraft: "Boeing 777-300ER"}],
+            "FRA-LAX": [{departure: "06:00", arrival: "16:10", duration: "10h 10m", flight_number: "OC24", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "04:10+1", duration: "10h 10m", flight_number: "OC25", aircraft: "Airbus A350-900"}],
+            "FRA-HND": [{departure: "06:00", arrival: "23:18+1", duration: "10h 18m", flight_number: "OC26", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "11:18+1", duration: "10h 18m", flight_number: "OC27", aircraft: "Airbus A350-900"}],
+            // CLT departures (North America Hub) - OC601-700
+            "CLT-FRA": [{departure: "06:00", arrival: "21:36", duration: "8h 36m", flight_number: "OC601", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "01:36+1", duration: "8h 36m", flight_number: "OC602", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "05:36+1", duration: "8h 36m", flight_number: "OC603", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "09:36+1", duration: "8h 36m", flight_number: "OC604", aircraft: "Boeing 777-9"}],
+            "CLT-HNL": [{departure: "06:00", arrival: "17:20", duration: "5h 20m", flight_number: "OC605", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "05:20+1", duration: "5h 20m", flight_number: "OC606", aircraft: "Airbus A350-900"}, {departure: "06:00", arrival: "17:20", duration: "5h 20m", flight_number: "OC607", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "05:20+1", duration: "5h 20m", flight_number: "OC608", aircraft: "Boeing 777-9"}, {departure: "06:00", arrival: "17:20", duration: "5h 20m", flight_number: "OC609", aircraft: "Boeing 787-8 Dreamliner"}],
+            "CLT-PVG": [{departure: "06:00", arrival: "09:46+1", duration: "13h 46m", flight_number: "OC610", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "21:46+1", duration: "13h 46m", flight_number: "OC611", aircraft: "Airbus A350-900"}],
+            "CLT-PEK": [{departure: "06:00", arrival: "04:28+1", duration: "12h 28m", flight_number: "OC612", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "16:28+1", duration: "12h 28m", flight_number: "OC613", aircraft: "Airbus A350-900"}],
+            "CLT-SIN": [{departure: "06:00", arrival: "09:45+1", duration: "15h 45m", flight_number: "OC614", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "21:45+1", duration: "15h 45m", flight_number: "OC615", aircraft: "Airbus A350-900"}],
+            "CLT-CTU": [{departure: "06:00", arrival: "07:16+1", duration: "13h 16m", flight_number: "OC616", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "19:16+1", duration: "13h 16m", flight_number: "OC617", aircraft: "Airbus A350-900"}],
+            "CLT-SYD": [{departure: "06:00", arrival: "08:08+2", duration: "15h 8m", flight_number: "OC618", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "20:08+2", duration: "15h 8m", flight_number: "OC619", aircraft: "Airbus A350-900"}],
+            "CLT-LOS": [{departure: "06:00", arrival: "17:24", duration: "9h 24m", flight_number: "OC620", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "05:24+1", duration: "9h 24m", flight_number: "OC621", aircraft: "Airbus A350-900"}],
+            "CLT-DXB": [{departure: "06:00", arrival: "20:18", duration: "9h 18m", flight_number: "OC622", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "08:18+1", duration: "9h 18m", flight_number: "OC623", aircraft: "Airbus A350-900"}],
+            "CLT-LAX": [{departure: "06:00", arrival: "09:58", duration: "3h 58m", flight_number: "OC624", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "13:58", duration: "3h 58m", flight_number: "OC625", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "17:58", duration: "3h 58m", flight_number: "OC626", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "21:58", duration: "3h 58m", flight_number: "OC627", aircraft: "Boeing 777-9"}],
+            "CLT-HND": [{departure: "06:00", arrival: "05:28+1", duration: "12h 28m", flight_number: "OC628", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "17:28+1", duration: "12h 28m", flight_number: "OC629", aircraft: "Airbus A350-900"}],
+            // HNL departures (Pacific Hub) - OC2001-2100
+            "HNL-FRA": [{departure: "06:00", arrival: "05:00+1", duration: "9h 14m", flight_number: "OC2001", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "17:00+1", duration: "9h 14m", flight_number: "OC2002", aircraft: "Airbus A350-900"}],
+            "HNL-CLT": [{departure: "06:00", arrival: "03:20+1", duration: "5h 20m", flight_number: "OC2003", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "15:20+1", duration: "5h 20m", flight_number: "OC2004", aircraft: "Airbus A350-900"}],
+            "HNL-PVG": [{departure: "06:00", arrival: "08:57", duration: "9h 9m", flight_number: "OC2005", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "20:57", duration: "9h 9m", flight_number: "OC2006", aircraft: "Airbus A350-900"}],
+            "HNL-PEK": [{departure: "06:00", arrival: "00:51", duration: "8h 6m", flight_number: "OC2007", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "12:51", duration: "8h 6m", flight_number: "OC2008", aircraft: "Airbus A350-900"}],
+            "HNL-SIN": [{departure: "06:00", arrival: "09:01", duration: "9h 1m", flight_number: "OC2009", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "21:01", duration: "9h 1m", flight_number: "OC2010", aircraft: "Airbus A350-900"}],
+            "HNL-CTU": [{departure: "06:00", arrival: "01:40", duration: "9h 56m", flight_number: "OC2011", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "13:40", duration: "9h 56m", flight_number: "OC2012", aircraft: "Airbus A350-900"}],
+            "HNL-SYD": [{departure: "06:00", arrival: "02:01+1", duration: "5h 41m", flight_number: "OC2013", aircraft: "Airbus A330-900"}, {departure: "12:00", arrival: "08:01+1", duration: "5h 41m", flight_number: "OC2014", aircraft: "Airbus A350-900"}, {departure: "18:00", arrival: "14:01+1", duration: "5h 41m", flight_number: "OC2015", aircraft: "Boeing 777-300ER"}, {departure: "06:00", arrival: "02:01+1", duration: "5h 41m", flight_number: "OC2016", aircraft: "Boeing 777-9"}, {departure: "12:00", arrival: "08:01+1", duration: "5h 41m", flight_number: "OC2017", aircraft: "Boeing 787-8 Dreamliner"}],
+            "HNL-LOS": [{departure: "06:00", arrival: "16:45", duration: "14h 3m", flight_number: "OC2018", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "04:45+1", duration: "14h 3m", flight_number: "OC2019", aircraft: "Airbus A350-900"}],
+            "HNL-DXB": [{departure: "06:00", arrival: "19:08", duration: "10h 14m", flight_number: "OC2020", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "07:08+1", duration: "10h 14m", flight_number: "OC2021", aircraft: "Airbus A350-900"}],
+            "HNL-LAX": [{departure: "06:00", arrival: "14:01", duration: "4h 7m", flight_number: "OC2022", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "18:01", duration: "4h 7m", flight_number: "OC2023", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "22:01", duration: "4h 7m", flight_number: "OC2024", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "02:01+1", duration: "4h 7m", flight_number: "OC2025", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "06:01+1", duration: "4h 7m", flight_number: "OC2026", aircraft: "Boeing 787-8 Dreamliner"}],
+            "HNL-HND": [{departure: "06:00", arrival: "12:08", duration: "4h 15m", flight_number: "OC2027", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "16:08", duration: "4h 15m", flight_number: "OC2028", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "20:08", duration: "4h 15m", flight_number: "OC2029", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "00:08+1", duration: "4h 15m", flight_number: "OC2030", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "04:08+1", duration: "4h 15m", flight_number: "OC2031", aircraft: "Boeing 787-8 Dreamliner"}],
+            // PVG departures (Shanghai Hub) - OC401-500
+            "PVG-FRA": [{departure: "06:00", arrival: "12:09", duration: "9h 51m", flight_number: "OC401", aircraft: "Airbus A330-900"}, {departure: "14:00", arrival: "20:09", duration: "9h 51m", flight_number: "OC402", aircraft: "Airbus A350-900"}, {departure: "22:00", arrival: "04:09+1", duration: "9h 51m", flight_number: "OC403", aircraft: "Boeing 777-300ER"}],
+            "PVG-CLT": [{departure: "06:00", arrival: "10:14", duration: "13h 46m", flight_number: "OC404", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "22:14", duration: "13h 46m", flight_number: "OC405", aircraft: "Airbus A350-900"}],
+            "PVG-HNL": [{departure: "06:00", arrival: "16:03", duration: "9h 9m", flight_number: "OC406", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "04:03+1", duration: "9h 9m", flight_number: "OC407", aircraft: "Airbus A350-900"}],
+            "PVG-PEK": [{departure: "06:00", arrival: "07:56", duration: "1h 56m", flight_number: "OC408", aircraft: "COMAC C919"}, {departure: "10:00", arrival: "11:56", duration: "1h 56m", flight_number: "OC409", aircraft: "COMAC C919"}, {departure: "14:00", arrival: "15:56", duration: "1h 56m", flight_number: "OC410", aircraft: "COMAC C919"}, {departure: "18:00", arrival: "19:56", duration: "1h 56m", flight_number: "OC411", aircraft: "COMAC C919"}, {departure: "22:00", arrival: "23:56", duration: "1h 56m", flight_number: "OC412", aircraft: "COMAC C919"}, {departure: "02:00", arrival: "03:56", duration: "1h 56m", flight_number: "OC413", aircraft: "COMAC C919"}],
+            "PVG-SIN": [{departure: "06:00", arrival: "10:00", duration: "2h 41m", flight_number: "OC414", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "14:00", duration: "2h 41m", flight_number: "OC415", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "18:00", duration: "2h 41m", flight_number: "OC416", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "22:00", duration: "2h 41m", flight_number: "OC417", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "02:00+1", duration: "2h 41m", flight_number: "OC418", aircraft: "Boeing 787-8 Dreamliner"}, {departure: "02:00", arrival: "06:00", duration: "2h 41m", flight_number: "OC419", aircraft: "Boeing 787-9 Dreamliner"}],
+            "PVG-CTU": [{departure: "06:00", arrival: "07:40", duration: "1h 33m", flight_number: "OC420", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "11:40", duration: "1h 33m", flight_number: "OC421", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "15:40", duration: "1h 33m", flight_number: "OC422", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "19:40", duration: "1h 33m", flight_number: "OC423", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "23:40", duration: "1h 33m", flight_number: "OC424", aircraft: "Boeing 787-8 Dreamliner"}, {departure: "02:00", arrival: "03:40", duration: "1h 33m", flight_number: "OC425", aircraft: "Boeing 787-9 Dreamliner"}],
+            "PVG-SYD": [{departure: "06:00", arrival: "15:51+1", duration: "9h 57m", flight_number: "OC426", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "03:51+1", duration: "9h 57m", flight_number: "OC427", aircraft: "Airbus A350-900"}, {departure: "06:00", arrival: "15:51+1", duration: "9h 57m", flight_number: "OC428", aircraft: "Boeing 777-300ER"}],
+            "PVG-LOS": [{departure: "06:00", arrival: "14:28", duration: "12h 28m", flight_number: "OC429", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "02:28+1", duration: "12h 28m", flight_number: "OC430", aircraft: "Airbus A350-900"}],
+            "PVG-DXB": [{departure: "06:00", arrival: "10:52", duration: "6h 8m", flight_number: "OC431", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "22:52", duration: "6h 8m", flight_number: "OC432", aircraft: "Airbus A350-900"}],
+            "PVG-LAX": [{departure: "06:00", arrival: "15:42", duration: "10h 48m", flight_number: "OC433", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "03:42+1", duration: "10h 48m", flight_number: "OC434", aircraft: "Airbus A350-900"}],
+            "PVG-HND": [{departure: "06:00", arrival: "08:00", duration: "2h 0m", flight_number: "OC435", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "12:00", duration: "2h 0m", flight_number: "OC436", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "16:00", duration: "2h 0m", flight_number: "OC437", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "20:00", duration: "2h 0m", flight_number: "OC438", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "00:00+1", duration: "2h 0m", flight_number: "OC439", aircraft: "Boeing 787-8 Dreamliner"}, {departure: "02:00", arrival: "04:00", duration: "2h 0m", flight_number: "OC440", aircraft: "Boeing 787-9 Dreamliner"}],
+            // PEK departures (Beijing Hub) - OC101-200
+            "PEK-FRA": [{departure: "06:00", arrival: "12:08", duration: "9h 8m", flight_number: "OC101", aircraft: "Airbus A330-900"}, {departure: "14:00", arrival: "20:08", duration: "9h 8m", flight_number: "OC102", aircraft: "Airbus A350-900"}, {departure: "22:00", arrival: "04:08+1", duration: "9h 8m", flight_number: "OC103", aircraft: "Boeing 777-300ER"}],
+            "PEK-CLT": [{departure: "06:00", arrival: "10:28", duration: "12h 28m", flight_number: "OC104", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "22:28", duration: "12h 28m", flight_number: "OC105", aircraft: "Airbus A350-900"}],
+            "PEK-HNL": [{departure: "06:00", arrival: "16:06", duration: "8h 6m", flight_number: "OC106", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "04:06+1", duration: "8h 6m", flight_number: "OC107", aircraft: "Airbus A350-900"}],
+            "PEK-PVG": [{departure: "06:00", arrival: "07:56", duration: "1h 56m", flight_number: "OC108", aircraft: "COMAC C919"}, {departure: "10:00", arrival: "11:56", duration: "1h 56m", flight_number: "OC109", aircraft: "COMAC C919"}, {departure: "14:00", arrival: "15:56", duration: "1h 56m", flight_number: "OC110", aircraft: "COMAC C919"}, {departure: "18:00", arrival: "19:56", duration: "1h 56m", flight_number: "OC111", aircraft: "COMAC C919"}, {departure: "22:00", arrival: "23:56", duration: "1h 56m", flight_number: "OC112", aircraft: "COMAC C919"}, {departure: "02:00", arrival: "03:56", duration: "1h 56m", flight_number: "OC113", aircraft: "COMAC C919"}],
+            "PEK-SIN": [{departure: "06:00", arrival: "12:15", duration: "4h 16m", flight_number: "OC114", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "16:15", duration: "4h 16m", flight_number: "OC115", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "20:15", duration: "4h 16m", flight_number: "OC116", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "00:15+1", duration: "4h 16m", flight_number: "OC117", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "04:15+1", duration: "4h 16m", flight_number: "OC118", aircraft: "Boeing 787-8 Dreamliner"}, {departure: "02:00", arrival: "08:15", duration: "4h 16m", flight_number: "OC119", aircraft: "Boeing 787-9 Dreamliner"}],
+            "PEK-CTU": [{departure: "06:00", arrival: "07:40", duration: "1h 33m", flight_number: "OC120", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "11:40", duration: "1h 33m", flight_number: "OC121", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "15:40", duration: "1h 33m", flight_number: "OC122", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "19:40", duration: "1h 33m", flight_number: "OC123", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "23:40", duration: "1h 33m", flight_number: "OC124", aircraft: "Boeing 787-8 Dreamliner"}, {departure: "02:00", arrival: "03:40", duration: "1h 33m", flight_number: "OC125", aircraft: "Boeing 787-9 Dreamliner"}],
+            "PEK-SYD": [{departure: "06:00", arrival: "16:00+1", duration: "10h 0m", flight_number: "OC126", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "04:00+1", duration: "10h 0m", flight_number: "OC127", aircraft: "Airbus A350-900"}, {departure: "06:00", arrival: "16:00+1", duration: "10h 0m", flight_number: "OC128", aircraft: "Boeing 777-300ER"}],
+            "PEK-LOS": [{departure: "06:00", arrival: "13:36", duration: "12h 9m", flight_number: "OC129", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "01:36+1", duration: "12h 9m", flight_number: "OC130", aircraft: "Airbus A350-900"}],
+            "PEK-DXB": [{departure: "06:00", arrival: "10:42", duration: "5h 41m", flight_number: "OC131", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "22:42", duration: "5h 41m", flight_number: "OC132", aircraft: "Airbus A350-900"}],
+            "PEK-LAX": [{departure: "06:00", arrival: "15:40", duration: "11h 20m", flight_number: "OC133", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "03:40+1", duration: "11h 20m", flight_number: "OC134", aircraft: "Airbus A350-900"}],
+            "PEK-HND": [{departure: "06:00", arrival: "09:45", duration: "2h 20m", flight_number: "OC135", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "13:45", duration: "2h 20m", flight_number: "OC136", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "17:45", duration: "2h 20m", flight_number: "OC137", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "21:45", duration: "2h 20m", flight_number: "OC138", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "01:45+1", duration: "2h 20m", flight_number: "OC139", aircraft: "Boeing 787-8 Dreamliner"}, {departure: "02:00", arrival: "05:45", duration: "2h 20m", flight_number: "OC140", aircraft: "Boeing 787-9 Dreamliner"}],
+            // SIN departures (Singapore Hub) - OC301-400
+            "SIN-FRA": [{departure: "06:00", arrival: "12:45", duration: "10h 15m", flight_number: "OC301", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "00:45+1", duration: "10h 15m", flight_number: "OC302", aircraft: "Airbus A350-900"}],
+            "SIN-CLT": [{departure: "06:00", arrival: "09:15", duration: "15h 15m", flight_number: "OC303", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "21:15", duration: "15h 15m", flight_number: "OC304", aircraft: "Airbus A350-900"}],
+            "SIN-HNL": [{departure: "06:00", arrival: "16:54", duration: "9h 12m", flight_number: "OC305", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "04:54+1", duration: "9h 12m", flight_number: "OC306", aircraft: "Airbus A350-900"}],
+            "SIN-PVG": [{departure: "06:00", arrival: "10:00", duration: "2h 41m", flight_number: "OC307", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "14:00", duration: "2h 41m", flight_number: "OC308", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "18:00", duration: "2h 41m", flight_number: "OC309", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "22:00", duration: "2h 41m", flight_number: "OC310", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "02:00+1", duration: "2h 41m", flight_number: "OC311", aircraft: "Boeing 787-8 Dreamliner"}, {departure: "02:00", arrival: "06:00", duration: "2h 41m", flight_number: "OC312", aircraft: "Boeing 787-9 Dreamliner"}],
+            "SIN-PEK": [{departure: "06:00", arrival: "12:15", duration: "4h 16m", flight_number: "OC313", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "16:15", duration: "4h 16m", flight_number: "OC314", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "20:15", duration: "4h 16m", flight_number: "OC315", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "00:15+1", duration: "4h 16m", flight_number: "OC316", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "04:15+1", duration: "4h 16m", flight_number: "OC317", aircraft: "Boeing 787-8 Dreamliner"}, {departure: "02:00", arrival: "08:15", duration: "4h 16m", flight_number: "OC318", aircraft: "Boeing 787-9 Dreamliner"}],
+            "SIN-CTU": [{departure: "06:00", arrival: "09:00", duration: "2h 47m", flight_number: "OC319", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "13:00", duration: "2h 47m", flight_number: "OC320", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "17:00", duration: "2h 47m", flight_number: "OC321", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "21:00", duration: "2h 47m", flight_number: "OC322", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "01:00+1", duration: "2h 47m", flight_number: "OC323", aircraft: "Boeing 787-8 Dreamliner"}, {departure: "02:00", arrival: "05:00", duration: "2h 47m", flight_number: "OC324", aircraft: "Boeing 787-9 Dreamliner"}],
+            "SIN-SYD": [{departure: "06:00", arrival: "14:00", duration: "7h 4m", flight_number: "OC325", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "02:00+1", duration: "7h 4m", flight_number: "OC326", aircraft: "Airbus A350-900"}, {departure: "06:00", arrival: "14:00", duration: "7h 4m", flight_number: "OC327", aircraft: "Boeing 777-300ER"}],
+            "SIN-LOS": [{departure: "06:00", arrival: "11:52", duration: "9h 28m", flight_number: "OC328", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "23:52", duration: "9h 28m", flight_number: "OC329", aircraft: "Airbus A350-900"}],
+            "SIN-DXB": [{departure: "06:00", arrival: "10:01", duration: "4h 1m", flight_number: "OC330", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "14:01", duration: "4h 1m", flight_number: "OC331", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "18:01", duration: "4h 1m", flight_number: "OC332", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "22:01", duration: "4h 1m", flight_number: "OC333", aircraft: "Boeing 777-9"}],
+            "SIN-LAX": [{departure: "06:00", arrival: "15:37", duration: "9h 36m", flight_number: "OC334", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "03:37+1", duration: "9h 36m", flight_number: "OC335", aircraft: "Airbus A350-900"}],
+            "SIN-HND": [{departure: "06:00", arrival: "13:54", duration: "5h 54m", flight_number: "OC336", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "17:54", duration: "5h 54m", flight_number: "OC337", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "21:54", duration: "5h 54m", flight_number: "OC338", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "01:54+1", duration: "5h 54m", flight_number: "OC339", aircraft: "Boeing 777-9"}],
+            // CTU departures (Chengdu Hub) - OC701-800
+            "CTU-FRA": [{departure: "06:00", arrival: "12:02", duration: "9h 22m", flight_number: "OC701", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "00:02+1", duration: "9h 22m", flight_number: "OC702", aircraft: "Airbus A350-900"}],
+            "CTU-CLT": [{departure: "06:00", arrival: "09:44", duration: "13h 16m", flight_number: "OC703", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "21:44", duration: "13h 16m", flight_number: "OC704", aircraft: "Airbus A350-900"}],
+            "CTU-HNL": [{departure: "06:00", arrival: "16:04", duration: "9h 56m", flight_number: "OC705", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "04:04+1", duration: "9h 56m", flight_number: "OC706", aircraft: "Airbus A350-900"}],
+            "CTU-PVG": [{departure: "06:00", arrival: "07:40", duration: "1h 33m", flight_number: "OC707", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "11:40", duration: "1h 33m", flight_number: "OC708", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "15:40", duration: "1h 33m", flight_number: "OC709", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "19:40", duration: "1h 33m", flight_number: "OC710", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "23:40", duration: "1h 33m", flight_number: "OC711", aircraft: "Boeing 787-8 Dreamliner"}, {departure: "02:00", arrival: "03:40", duration: "1h 33m", flight_number: "OC712", aircraft: "Boeing 787-9 Dreamliner"}],
+            "CTU-PEK": [{departure: "06:00", arrival: "07:40", duration: "1h 33m", flight_number: "OC713", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "11:40", duration: "1h 33m", flight_number: "OC714", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "15:40", duration: "1h 33m", flight_number: "OC715", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "19:40", duration: "1h 33m", flight_number: "OC716", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "23:40", duration: "1h 33m", flight_number: "OC717", aircraft: "Boeing 787-8 Dreamliner"}, {departure: "02:00", arrival: "03:40", duration: "1h 33m", flight_number: "OC718", aircraft: "Boeing 787-9 Dreamliner"}],
+            "CTU-SIN": [{departure: "06:00", arrival: "09:00", duration: "2h 47m", flight_number: "OC719", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "13:00", duration: "2h 47m", flight_number: "OC720", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "17:00", duration: "2h 47m", flight_number: "OC721", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "21:00", duration: "2h 47m", flight_number: "OC722", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "01:00+1", duration: "2h 47m", flight_number: "OC723", aircraft: "Boeing 787-8 Dreamliner"}, {departure: "02:00", arrival: "05:00", duration: "2h 47m", flight_number: "OC724", aircraft: "Boeing 787-9 Dreamliner"}],
+            "CTU-SYD": [{departure: "06:00", arrival: "15:44+1", duration: "9h 47m", flight_number: "OC725", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "03:44+1", duration: "9h 47m", flight_number: "OC726", aircraft: "Airbus A350-900"}],
+            "CTU-LOS": [{departure: "06:00", arrival: "14:00", duration: "12h 0m", flight_number: "OC727", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "02:00+1", duration: "12h 0m", flight_number: "OC728", aircraft: "Airbus A350-900"}],
+            "CTU-DXB": [{departure: "06:00", arrival: "10:52", duration: "5h 46m", flight_number: "OC729", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "22:52", duration: "5h 46m", flight_number: "OC730", aircraft: "Airbus A350-900"}],
+            "CTU-LAX": [{departure: "06:00", arrival: "15:40", duration: "11h 36m", flight_number: "OC731", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "03:40+1", duration: "11h 36m", flight_number: "OC732", aircraft: "Airbus A350-900"}],
+            "CTU-HND": [{departure: "06:00", arrival: "09:06", duration: "2h 40m", flight_number: "OC733", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "13:06", duration: "2h 40m", flight_number: "OC734", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "17:06", duration: "2h 40m", flight_number: "OC735", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "21:06", duration: "2h 40m", flight_number: "OC736", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "01:06+1", duration: "2h 40m", flight_number: "OC737", aircraft: "Boeing 787-8 Dreamliner"}, {departure: "02:00", arrival: "05:06", duration: "2h 40m", flight_number: "OC738", aircraft: "Boeing 787-9 Dreamliner"}],
+            // SYD departures (Sydney Hub) - OC801-900
+            "SYD-FRA": [{departure: "06:00", arrival: "12:30", duration: "16h 30m", flight_number: "OC801", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "00:30+1", duration: "16h 30m", flight_number: "OC802", aircraft: "Airbus A350-900"}],
+            "SYD-CLT": [{departure: "06:00", arrival: "08:08", duration: "15h 8m", flight_number: "OC803", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "20:08", duration: "15h 8m", flight_number: "OC804", aircraft: "Airbus A350-900"}],
+            "SYD-HNL": [{departure: "06:00", arrival: "16:01", duration: "5h 41m", flight_number: "OC805", aircraft: "Airbus A330-900"}, {departure: "12:00", arrival: "22:01", duration: "5h 41m", flight_number: "OC806", aircraft: "Airbus A350-900"}, {departure: "18:00", arrival: "04:01+1", duration: "5h 41m", flight_number: "OC807", aircraft: "Boeing 777-300ER"}, {departure: "06:00", arrival: "16:01", duration: "5h 41m", flight_number: "OC808", aircraft: "Boeing 777-9"}, {departure: "12:00", arrival: "22:01", duration: "5h 41m", flight_number: "OC809", aircraft: "Boeing 787-8 Dreamliner"}],
+            "SYD-PVG": [{departure: "06:00", arrival: "15:57", duration: "9h 57m", flight_number: "OC810", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "03:57+1", duration: "9h 57m", flight_number: "OC811", aircraft: "Airbus A350-900"}, {departure: "06:00", arrival: "15:57", duration: "9h 57m", flight_number: "OC812", aircraft: "Boeing 777-300ER"}],
+            "SYD-PEK": [{departure: "06:00", arrival: "16:00", duration: "10h 0m", flight_number: "OC813", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "04:00+1", duration: "10h 0m", flight_number: "OC814", aircraft: "Airbus A350-900"}, {departure: "06:00", arrival: "16:00", duration: "10h 0m", flight_number: "OC815", aircraft: "Boeing 777-300ER"}],
+            "SYD-SIN": [{departure: "06:00", arrival: "14:00", duration: "7h 4m", flight_number: "OC816", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "02:00+1", duration: "7h 4m", flight_number: "OC817", aircraft: "Airbus A350-900"}, {departure: "06:00", arrival: "14:00", duration: "7h 4m", flight_number: "OC818", aircraft: "Boeing 777-300ER"}],
+            "SYD-CTU": [{departure: "06:00", arrival: "15:47", duration: "9h 47m", flight_number: "OC819", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "03:47+1", duration: "9h 47m", flight_number: "OC820", aircraft: "Airbus A350-900"}],
+            "SYD-LOS": [{departure: "06:00", arrival: "14:30", duration: "16h 9m", flight_number: "OC821", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "02:30+1", duration: "16h 9m", flight_number: "OC822", aircraft: "Airbus A350-900"}],
+            "SYD-DXB": [{departure: "06:00", arrival: "16:48", duration: "12h 0m", flight_number: "OC823", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "04:48+1", duration: "12h 0m", flight_number: "OC824", aircraft: "Airbus A350-900"}],
+            "SYD-LAX": [{departure: "06:00", arrival: "19:53", duration: "13h 53m", flight_number: "OC825", aircraft: "Airbus A330-900"}, {departure: "14:00", arrival: "03:53+1", duration: "13h 53m", flight_number: "OC826", aircraft: "Airbus A350-900"}, {departure: "22:00", arrival: "11:53+1", duration: "13h 53m", flight_number: "OC827", aircraft: "Boeing 777-300ER"}],
+            "SYD-HND": [{departure: "06:00", arrival: "14:00", duration: "8h 40m", flight_number: "OC828", aircraft: "Airbus A330-900"}, {departure: "14:00", arrival: "22:00", duration: "8h 40m", flight_number: "OC829", aircraft: "Airbus A350-900"}, {departure: "22:00", arrival: "06:00+1", duration: "8h 40m", flight_number: "OC830", aircraft: "Boeing 777-300ER"}],
+            // LOS departures (Lagos Hub) - OC1201-1300
+            "LOS-FRA": [{departure: "06:00", arrival: "13:00", duration: "6h 40m", flight_number: "OC1201", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "01:00+1", duration: "6h 40m", flight_number: "OC1202", aircraft: "Airbus A350-900"}],
+            "LOS-CLT": [{departure: "06:00", arrival: "13:24", duration: "10h 24m", flight_number: "OC1203", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "01:24+1", duration: "10h 24m", flight_number: "OC1204", aircraft: "Airbus A350-900"}],
+            "LOS-HNL": [{departure: "06:00", arrival: "18:15", duration: "14h 3m", flight_number: "OC1205", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "06:15+1", duration: "14h 3m", flight_number: "OC1206", aircraft: "Airbus A350-900"}],
+            "LOS-PVG": [{departure: "06:00", arrival: "14:28", duration: "12h 28m", flight_number: "OC1207", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "02:28+1", duration: "12h 28m", flight_number: "OC1208", aircraft: "Airbus A350-900"}],
+            "LOS-PEK": [{departure: "06:00", arrival: "13:36", duration: "12h 9m", flight_number: "OC1209", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "01:36+1", duration: "12h 9m", flight_number: "OC1210", aircraft: "Airbus A350-900"}],
+            "LOS-SIN": [{departure: "06:00", arrival: "11:52", duration: "9h 28m", flight_number: "OC1211", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "23:52", duration: "9h 28m", flight_number: "OC1212", aircraft: "Airbus A350-900"}],
+            "LOS-CTU": [{departure: "06:00", arrival: "14:00", duration: "12h 0m", flight_number: "OC1213", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "02:00+1", duration: "12h 0m", flight_number: "OC1214", aircraft: "Airbus A350-900"}],
+            "LOS-SYD": [{departure: "06:00", arrival: "14:30", duration: "16h 9m", flight_number: "OC1215", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "02:30+1", duration: "16h 9m", flight_number: "OC1216", aircraft: "Airbus A350-900"}],
+            "LOS-DXB": [{departure: "06:00", arrival: "12:16", duration: "6h 16m", flight_number: "OC1217", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "00:16+1", duration: "6h 16m", flight_number: "OC1218", aircraft: "Airbus A350-900"}],
+            "LOS-LAX": [{departure: "06:00", arrival: "14:08", duration: "9h 48m", flight_number: "OC1219", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "02:08+1", duration: "9h 48m", flight_number: "OC1220", aircraft: "Airbus A350-900"}],
+            "LOS-HND": [{departure: "06:00", arrival: "12:12+1", duration: "13h 12m", flight_number: "OC1221", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "00:12+1", duration: "13h 12m", flight_number: "OC1222", aircraft: "Airbus A350-900"}],
+            // DXB departures (Dubai Hub) - OC1001-1100
+            "DXB-FRA": [{departure: "07:00", arrival: "11:34", duration: "5h 34m", flight_number: "OC1001", aircraft: "Airbus A330-900"}, {departure: "14:00", arrival: "18:34", duration: "5h 34m", flight_number: "OC1002", aircraft: "Airbus A350-900"}, {departure: "21:00", arrival: "01:34+1", duration: "5h 34m", flight_number: "OC1003", aircraft: "Boeing 777-300ER"}],
+            "DXB-CLT": [{departure: "06:00", arrival: "14:18", duration: "10h 18m", flight_number: "OC1004", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "02:18+1", duration: "10h 18m", flight_number: "OC1005", aircraft: "Airbus A350-900"}],
+            "DXB-HNL": [{departure: "06:00", arrival: "15:46", duration: "10h 14m", flight_number: "OC1006", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "03:46+1", duration: "10h 14m", flight_number: "OC1007", aircraft: "Airbus A350-900"}],
+            "DXB-PVG": [{departure: "06:00", arrival: "12:52", duration: "6h 8m", flight_number: "OC1008", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "00:52+1", duration: "6h 8m", flight_number: "OC1009", aircraft: "Airbus A350-900"}],
+            "DXB-PEK": [{departure: "06:00", arrival: "12:41", duration: "5h 41m", flight_number: "OC1010", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "00:41+1", duration: "5h 41m", flight_number: "OC1011", aircraft: "Airbus A350-900"}],
+            "DXB-SIN": [{departure: "06:00", arrival: "14:01", duration: "4h 1m", flight_number: "OC1012", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "18:01", duration: "4h 1m", flight_number: "OC1013", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "22:01", duration: "4h 1m", flight_number: "OC1014", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "02:01+1", duration: "4h 1m", flight_number: "OC1015", aircraft: "Boeing 777-9"}],
+            "DXB-CTU": [{departure: "06:00", arrival: "12:46", duration: "5h 46m", flight_number: "OC1016", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "00:46+1", duration: "5h 46m", flight_number: "OC1017", aircraft: "Airbus A350-900"}],
+            "DXB-SYD": [{departure: "06:00", arrival: "16:48", duration: "12h 0m", flight_number: "OC1018", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "04:48+1", duration: "12h 0m", flight_number: "OC1019", aircraft: "Airbus A350-900"}],
+            "DXB-LOS": [{departure: "06:00", arrival: "12:16", duration: "6h 16m", flight_number: "OC1020", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "00:16+1", duration: "6h 16m", flight_number: "OC1021", aircraft: "Airbus A350-900"}],
+            "DXB-LAX": [{departure: "09:00", arrival: "17:08", duration: "9h 8m", flight_number: "OC1022", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "02:08+1", duration: "9h 8m", flight_number: "OC1023", aircraft: "Airbus A350-900"}],
+            "DXB-HND": [{departure: "06:00", arrival: "18:06+1", duration: "7h 6m", flight_number: "OC1024", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "06:06+1", duration: "7h 6m", flight_number: "OC1025", aircraft: "Airbus A350-900"}],
+            // LAX departures (Los Angeles Hub) - OC501-600
+            "LAX-FRA": [{departure: "06:00", arrival: "03:10+1", duration: "10h 10m", flight_number: "OC501", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "15:10+1", duration: "10h 10m", flight_number: "OC502", aircraft: "Airbus A350-900"}],
+            "LAX-CLT": [{departure: "06:00", arrival: "13:58", duration: "3h 58m", flight_number: "OC503", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "17:58", duration: "3h 58m", flight_number: "OC504", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "21:58", duration: "3h 58m", flight_number: "OC505", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "01:58+1", duration: "3h 58m", flight_number: "OC506", aircraft: "Boeing 777-9"}],
+            "LAX-HNL": [{departure: "06:00", arrival: "14:07", duration: "4h 7m", flight_number: "OC507", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "18:07", duration: "4h 7m", flight_number: "OC508", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "22:07", duration: "4h 7m", flight_number: "OC509", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "02:07+1", duration: "4h 7m", flight_number: "OC510", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "06:07+1", duration: "4h 7m", flight_number: "OC511", aircraft: "Boeing 787-8 Dreamliner"}],
+            "LAX-PVG": [{departure: "06:00", arrival: "16:48", duration: "10h 48m", flight_number: "OC512", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "04:48+1", duration: "10h 48m", flight_number: "OC513", aircraft: "Airbus A350-900"}],
+            "LAX-PEK": [{departure: "06:00", arrival: "15:40", duration: "11h 20m", flight_number: "OC514", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "03:40+1", duration: "11h 20m", flight_number: "OC515", aircraft: "Airbus A350-900"}],
+            "LAX-SIN": [{departure: "06:00", arrival: "15:36", duration: "9h 36m", flight_number: "OC516", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "03:36+1", duration: "9h 36m", flight_number: "OC517", aircraft: "Airbus A350-900"}],
+            "LAX-CTU": [{departure: "06:00", arrival: "15:36", duration: "11h 36m", flight_number: "OC518", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "03:36+1", duration: "11h 36m", flight_number: "OC519", aircraft: "Airbus A350-900"}],
+            "LAX-SYD": [{departure: "06:00", arrival: "19:53", duration: "13h 53m", flight_number: "OC520", aircraft: "Airbus A330-900"}, {departure: "14:00", arrival: "03:53+1", duration: "13h 53m", flight_number: "OC521", aircraft: "Airbus A350-900"}, {departure: "22:00", arrival: "11:53+1", duration: "13h 53m", flight_number: "OC522", aircraft: "Boeing 777-300ER"}],
+            "LAX-LOS": [{departure: "06:00", arrival: "13:48", duration: "9h 48m", flight_number: "OC523", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "01:48+1", duration: "9h 48m", flight_number: "OC524", aircraft: "Airbus A350-900"}],
+            "LAX-DXB": [{departure: "06:00", arrival: "18:08", duration: "9h 8m", flight_number: "OC525", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "06:08+1", duration: "9h 8m", flight_number: "OC526", aircraft: "Airbus A350-900"}],
+            "LAX-HND": [{departure: "06:00", arrival: "16:48", duration: "9h 48m", flight_number: "OC527", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "04:48+1", duration: "9h 48m", flight_number: "OC528", aircraft: "Airbus A350-900"}],
+            // HND departures (Tokyo Hub) - OC901-1000
+            "HND-FRA": [{departure: "06:00", arrival: "12:18", duration: "10h 18m", flight_number: "OC901", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "00:18+1", duration: "10h 18m", flight_number: "OC902", aircraft: "Airbus A350-900"}],
+            "HND-CLT": [{departure: "06:00", arrival: "05:28", duration: "11h 28m", flight_number: "OC903", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "17:28", duration: "11h 28m", flight_number: "OC904", aircraft: "Airbus A350-900"}],
+            "HND-HNL": [{departure: "06:00", arrival: "16:45", duration: "4h 15m", flight_number: "OC905", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "20:45", duration: "4h 15m", flight_number: "OC906", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "00:45+1", duration: "4h 15m", flight_number: "OC907", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "04:45+1", duration: "4h 15m", flight_number: "OC908", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "08:45+1", duration: "4h 15m", flight_number: "OC909", aircraft: "Boeing 787-8 Dreamliner"}],
+            "HND-PVG": [{departure: "06:00", arrival: "08:00", duration: "2h 0m", flight_number: "OC910", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "12:00", duration: "2h 0m", flight_number: "OC911", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "16:00", duration: "2h 0m", flight_number: "OC912", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "20:00", duration: "2h 0m", flight_number: "OC913", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "00:00+1", duration: "2h 0m", flight_number: "OC914", aircraft: "Boeing 787-8 Dreamliner"}, {departure: "02:00", arrival: "04:00", duration: "2h 0m", flight_number: "OC915", aircraft: "Boeing 787-9 Dreamliner"}],
+            "HND-PEK": [{departure: "06:00", arrival: "08:20", duration: "2h 20m", flight_number: "OC916", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "12:20", duration: "2h 20m", flight_number: "OC917", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "16:20", duration: "2h 20m", flight_number: "OC918", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "20:20", duration: "2h 20m", flight_number: "OC919", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "00:20+1", duration: "2h 20m", flight_number: "OC920", aircraft: "Boeing 787-8 Dreamliner"}, {departure: "02:00", arrival: "04:20", duration: "2h 20m", flight_number: "OC921", aircraft: "Boeing 787-9 Dreamliner"}],
+            "HND-SIN": [{departure: "06:00", arrival: "13:54", duration: "5h 54m", flight_number: "OC922", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "17:54", duration: "5h 54m", flight_number: "OC923", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "21:54", duration: "5h 54m", flight_number: "OC924", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "01:54+1", duration: "5h 54m", flight_number: "OC925", aircraft: "Boeing 777-9"}],
+            "HND-CTU": [{departure: "06:00", arrival: "08:40", duration: "2h 40m", flight_number: "OC926", aircraft: "Airbus A330-900"}, {departure: "10:00", arrival: "12:40", duration: "2h 40m", flight_number: "OC927", aircraft: "Airbus A350-900"}, {departure: "14:00", arrival: "16:40", duration: "2h 40m", flight_number: "OC928", aircraft: "Boeing 777-300ER"}, {departure: "18:00", arrival: "20:40", duration: "2h 40m", flight_number: "OC929", aircraft: "Boeing 777-9"}, {departure: "22:00", arrival: "00:40+1", duration: "2h 40m", flight_number: "OC930", aircraft: "Boeing 787-8 Dreamliner"}, {departure: "02:00", arrival: "04:40", duration: "2h 40m", flight_number: "OC931", aircraft: "Boeing 787-9 Dreamliner"}],
+            "HND-SYD": [{departure: "06:00", arrival: "14:40", duration: "8h 40m", flight_number: "OC932", aircraft: "Airbus A330-900"}, {departure: "14:00", arrival: "22:40", duration: "8h 40m", flight_number: "OC933", aircraft: "Airbus A350-900"}, {departure: "22:00", arrival: "06:40+1", duration: "8h 40m", flight_number: "OC934", aircraft: "Boeing 777-300ER"}],
+            "HND-LOS": [{departure: "06:00", arrival: "12:12", duration: "13h 12m", flight_number: "OC935", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "00:12+1", duration: "13h 12m", flight_number: "OC936", aircraft: "Airbus A350-900"}],
+            "HND-DXB": [{departure: "06:00", arrival: "14:06", duration: "7h 6m", flight_number: "OC937", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "02:06+1", duration: "7h 6m", flight_number: "OC938", aircraft: "Airbus A350-900"}],
+            "HND-LAX": [{departure: "06:00", arrival: "16:12", duration: "9h 48m", flight_number: "OC939", aircraft: "Airbus A330-900"}, {departure: "18:00", arrival: "04:12+1", duration: "9h 48m", flight_number: "OC940", aircraft: "Airbus A350-900"}]
+        };
+
+        // Hub coordinates for map
+        const hubCoordinates = {
+            FRA: {lat: 50.0379, lng: 8.5622, name: "Frankfurt, Germany"},
+            CLT: {lat: 35.2137, lng: -80.9431, name: "Charlotte, USA"},
+            HNL: {lat: 21.3187, lng: -157.9225, name: "Honolulu, USA"},
+            PVG: {lat: 31.1434, lng: 121.8052, name: "Shanghai, China"},
+            PEK: {lat: 40.0801, lng: 116.5847, name: "Beijing, China"},
+            SIN: {lat: 1.3521, lng: 103.8198, name: "Singapore"},
+            CTU: {lat: 30.5766, lng: 104.0668, name: "Chengdu, China"},
+            SYD: {lat: -33.9461, lng: 151.1772, name: "Sydney, Australia"},
+            LOS: {lat: 6.5769, lng: 3.3212, name: "Lagos, Nigeria"},
+            DXB: {lat: 25.2532, lng: 55.3657, name: "Dubai, UAE"},
+            LAX: {lat: 33.9425, lng: -118.4081, name: "Los Angeles, USA"},
+            HND: {lat: 35.5494, lng: 139.7798, name: "Tokyo, Japan"}
+        };
+
+        // Initialize map function
+        function initializeMap() {
+            const mapContainer = document.getElementById('mapContainer');
+            if (!mapContainer) return;
+
+            // Clear existing content
+            mapContainer.innerHTML = '';
+
+            // Create SVG map container
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '100%');
+            svg.setAttribute('height', '100%');
+            svg.setAttribute('viewBox', '-20 -10 260 140');
+            svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+            svg.style.background = 'linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%)';
+            svg.style.borderRadius = '12px';
+
+            // Add map background (simple world outline)
+            const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            rect.setAttribute('width', '220');
+            rect.setAttribute('height', '120');
+            rect.setAttribute('fill', 'rgba(255,255,255,0.3)');
+            svg.appendChild(rect);
+
+            // Add hub markers
+            Object.entries(hubCoordinates).forEach(([code, coords]) => {
+                const x = (coords.lng + 180) / 360 * 220;
+                const y = (90 - coords.lat) / 180 * 120;
+
+                // Marker circle
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', x);
+                circle.setAttribute('cy', y);
+                circle.setAttribute('r', '4');
+                circle.setAttribute('fill', '#00A1DB');
+                circle.setAttribute('stroke', 'white');
+                circle.setAttribute('stroke-width', '1.5');
+                circle.style.cursor = 'pointer';
+                circle.style.filter = 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))';
+
+                // Hover effect
+                circle.addEventListener('mouseover', function() {
+                    circle.setAttribute('r', '5.5');
+                    circle.setAttribute('fill', '#004D65');
+                });
+                circle.addEventListener('mouseout', function() {
+                    circle.setAttribute('r', '4');
+                    circle.setAttribute('fill', '#00A1DB');
+                });
+
+                // Label
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', x);
+                text.setAttribute('y', y - 8);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('font-size', '11');
+                text.setAttribute('font-weight', 'bold');
+                text.setAttribute('fill', '#011D57');
+                text.setAttribute('pointer-events', 'none');
+                text.textContent = code;
+
+                // Popup on click
+                circle.addEventListener('click', function() {
+                    showHubInfo(code, coords);
+                });
+
+                svg.appendChild(circle);
+                svg.appendChild(text);
+            });
+
+            mapContainer.appendChild(svg);
+        }
+
+        function showHubInfo(code, coords) {
+            alert(`${code} - ${coords.name}\n\nLatitude: ${coords.lat.toFixed(4)}°\nLongitude: ${coords.lng.toFixed(4)}°`);
+        }
+
+        function searchTimetable() {
+            const departure = document.getElementById('departureRoute').value;
+            const arrival = document.getElementById('arrivalRoute').value;
+
+            if (!departure || !arrival) {
+                alert('Please select both departure and arrival hubs');
+                return;
+            }
+
+            if (departure === arrival) {
+                alert('Departure and arrival hubs must be different');
+                return;
+            }
+
+            const routeKey = departure + '-' + arrival;
+            const flights = flightTimetable[routeKey];
+            const resultsDiv = document.getElementById('timetableResults');
+
+            // Airport names mapping
+            const airportNames = {
+                "FRA": "Frankfurt am Main",
+                "CLT": "Charlotte Douglas Int'l",
+                "HNL": "Honolulu Int'l",
+                "PVG": "Shanghai Pudong Int'l",
+                "PEK": "Beijing Capital Int'l",
+                "SIN": "Singapore Changi Int'l",
+                "CTU": "Chengdu Shuangliu Int'l",
+                "SYD": "Sydney Kingsford Smith",
+                "LOS": "Lagos Murtala Muhammed",
+                "DXB": "Dubai Int'l",
+                "LAX": "Los Angeles Int'l",
+                "HND": "Tokyo Haneda Int'l"
+            };
+
+            if (!flights) {
+                resultsDiv.innerHTML = `
+                    <div class="timetable-empty">
+                        <div class="timetable-empty-icon">✈️</div>
+                        <p>No flights found on this route. Try a different route combination.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `<div style="margin-top: 25px;">`;
+
+            flights.forEach((flight) => {
+                const depCode = departure;
+                const arrCode = arrival;
+                const depName = airportNames[depCode] || depCode;
+                const arrName = airportNames[arrCode] || arrCode;
+                
+                html += `
+                    <div class="flight-card">
+                        <div class="flight-info">
+                            <div class="flight-route" style="gap: 12px;">
+                                <div style="text-align: left; min-width: 80px;">
+                                    <div class="airport-code" style="text-align: left;">${depCode}</div>
+                                    <div style="font-size: 11px; color: var(--color-text-secondary); font-weight: 500; margin-top: 2px; line-height: 1.3;">${depName}</div>
+                                </div>
+                                <div class="flight-time" style="flex: 0; margin: 0;">
+                                    <span style="font-size: 18px; font-weight: 700; color: var(--color-primary);">${flight.departure}</span>
+                                    <span style="font-size: 28px; color: var(--color-text-secondary);">→</span>
+                                    <span style="font-size: 18px; font-weight: 700; color: var(--color-primary);">${flight.arrival}</span>
+                                </div>
+                                <div style="text-align: left; min-width: 80px;">
+                                    <div class="airport-code" style="text-align: left;">${arrCode}</div>
+                                    <div style="font-size: 11px; color: var(--color-text-secondary); font-weight: 500; margin-top: 2px; line-height: 1.3;">${arrName}</div>
+                                </div>
+                            </div>
+                            <div class="flight-details" style="margin-top: 12px;">
+                                <span style="font-size: 16px; font-weight: 700; color: var(--color-primary);">${flight.flight_number}</span>
+                            </div>
+                        </div>
+                        <div class="price-section" style="gap: 12px;">
+                            <div style="text-align: right;">
+                                <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 4px;">
+                                    Duration: <strong>${flight.duration}</strong>
+                                </div>
+                                <div style="font-size: 13px; color: var(--color-text-secondary);">
+                                    Aircraft: <strong>${flight.aircraft}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+
+            resultsDiv.innerHTML = html;
+        }
+
+        // Page navigation function
+        function showPage(pageName) {
+            // Hide all page sections
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => {
+                page.style.display = 'none';
+            });
+
+            // Show selected page
+            const selectedPage = document.getElementById('page-' + pageName);
+            if (selectedPage) {
+                selectedPage.style.display = 'block';
+                window.scrollTo(0, 0);
+
+                // Initialize map when hubs page is shown
+                if (pageName === 'hubs') {
+                    setTimeout(initializeMap, 100);
+                }
+            }
+
+            return false;
+        }
+
+        // Initialize with sample search on load
+        window.addEventListener('load', function() {
+            console.log('Nomadic Atlas Airlines website loaded');
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
